@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مقياس الاستدامة المالية للمنظمات غير الربحية</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--ink:#17252E;--blue:#2B5D78;--orange:#B8461E;--green:#2F7D5B;--soft:#46535B;--mute:#6B767D;--paper:#FBFAF7;--paper2:#EEF2F1;--line:#D9E0E3}
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;font-size:16px}
+header{background:var(--blue);color:#fff;padding:40px 20px 32px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header h1{margin:0 0 6px;font-size:30px;line-height:1.35}
+header p{margin:0;color:#DCE8EE}
+header .logos{display:block;width:100%;max-width:520px;height:auto;margin-top:22px;opacity:.95}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-weight:400;line-height:1.7}.consent input{margin-top:6px;width:18px;height:18px;flex:none}
+main{padding:28px 0 60px}
+.card{background:#fff;border-radius:14px;padding:22px 24px;margin-bottom:18px;box-shadow:0 1px 2px rgba(23,37,46,.06)}
+h2{font-size:20px;margin:0 0 10px;color:var(--blue)}
+h3{font-size:17px;margin:0 0 6px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.scale-key{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.scale-key div{background:var(--paper2);border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.scale-key b{display:block;font-size:18px;color:var(--blue)}
+.sec{font-size:14px;font-weight:700;color:var(--orange);margin:28px 0 8px}
+.item{border-right:6px solid var(--blue)}
+.item.en{border-right-color:var(--orange)}
+.item .q{font-size:17px;font-weight:600;margin:0 0 12px}
+.item .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);background:var(--paper2);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.item.en .tag{color:var(--orange)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.opt input{margin-top:6px;accent-color:var(--blue);flex:none;width:18px;height:18px}
+.opt .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--paper2);color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center}
+.opt:has(input:checked){border-color:var(--blue);background:#F3F8FA}
+.opt:has(input:checked) .n{background:var(--blue);color:#fff}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px 28px;background:var(--blue);color:#fff;cursor:pointer;font-size:17px}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.note{font-size:14px;color:var(--mute)}
+.err{color:var(--orange);font-weight:600}
+#result{display:none}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0}
+.bar .l{width:230px;flex:none;font-size:14px}
+.bar .t{flex:1;height:14px;background:var(--paper2);border-radius:7px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--blue)}
+.bar.en .t i{background:var(--orange)}
+.bar .v{width:30px;font-weight:700;text-align:center}
+.pill{display:inline-block;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
+.lo{background:#FBE9E2;color:var(--orange)}.mid{background:#FFF4D6;color:#8A6200}.hi{background:#E3F2EA;color:var(--green)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:20px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}.scale-key{grid-template-columns:repeat(5,1fr);font-size:12px}.bar .l{width:120px}header h1{font-size:24px}}
+@media print{header{padding:16px}.btn,.noprint{display:none!important}.card{box-shadow:none;border:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>مقياس الاستدامة المالية<br>للمنظمات غير الربحية</h1>
+<p>تسعة بنود: أربعة للمقومات المؤسسية، وخمسة للممكنات. يعبئه فريق من منظمتك في 30 إلى 45 دقيقة.</p>
+<img class="logos" src="logos.png" alt="شعارات المركز الوطني للتعليم الإلكتروني، والمؤسسة العامة للتدريب التقني والمهني، وشركة استدامة أثر للتنمية والاستثمار">
+</div></header>
+
+<main class="wrap">
+<form id="f" novalidate>
+
+<div class="card">
+<h2>قبل أن تبدأ</h2>
+<p>عبّئوا المقياس <b>فريقًا</b>: قيادي تنفيذي، وعضو مجلس إدارة، ومن يمثل تنمية الموارد إن وُجد، أو غيرهم ممن له دور. فالتشخيص رأي المنظمة، لا رأي فرد.</p>
+<p>اتفقوا على درجة واحدة لكل بند، واكتبوا <b>شاهدًا أو ملاحظة</b> بجانبها. فالملاحظة أهم من الدرجة.</p>
+<div class="scale-key">
+<div><b>1</b>لا يوجد</div><div><b>2</b>غير موثق أو غير منتظم</div><div><b>3</b>جزئي، وبعضه موثق</div><div><b>4</b>موثق ومعتمد ومطبق</div><div><b>5</b>مطبق ويُراجع ويُحسَّن</div>
+</div>
+</div>
+
+<div class="card">
+<h2>بيانات المنظمة</h2>
+<div class="grid2">
+<div><label for="org">اسم المنظمة *</label><input type="text" id="org" name="org" required></div>
+<div><label for="city">المدينة *</label><input type="text" id="city" name="city" required></div>
+<div><label for="size">حجم الإيرادات السنوية تقريبًا</label>
+<select id="size" name="size"><option value="">اختر</option><option>أقل من مليون ريال</option><option>من مليون إلى 5 ملايين</option><option>من 5 إلى 20 مليونًا</option><option>أكثر من 20 مليونًا</option><option>لا أعرف</option></select></div>
+<div><label for="filler">اسم من يرسل المقياس *</label><input type="text" id="filler" name="filler" required></div>
+<div><label for="email">البريد الإلكتروني *</label><input type="email" id="email" name="email" dir="ltr" required></div>
+<div><label for="phone">رقم الجوال *</label><input type="tel" id="phone" name="phone" dir="ltr" inputmode="numeric" placeholder="05xxxxxxxx" required></div>
+<div style="grid-column:1/-1"><label for="team">أدوار أعضاء الفريق *</label><input type="text" id="team" name="team" placeholder="مثل: مدير تنفيذي، عضو مجلس، أخصائي تنمية موارد" required></div>
+</div>
+<label class="consent"><input type="checkbox" id="consent" name="consent" value="نعم"> أوافق على أن يتواصل معي مقدم اللقاء وشركة استدامة أثر بخصوص نتائج المقياس وما يتصل به من برامج. *</label>
+</div>
+
+<div id="items"></div>
+
+<div class="card">
+<h2>من التشخيص إلى الخطوة</h2>
+<label for="strength">نقطة قوة واحدة (أعلى درجة، أو البند الذي يحرّك غيره)</label>
+<select id="strength" name="strength"></select>
+<label for="improve">فرصة تحسين واحدة (أقل درجة، أو الأكثر إلحاحًا)</label>
+<select id="improve" name="improve"></select>
+<label for="steps">خطوة لكل عضو في الفريق خلال 30 يومًا (الاسم، الدور، الخطوة، وكيف نعرف أنها أُنجزت)</label>
+<textarea id="steps" name="steps" rows="4"></textarea>
+</div>
+
+<div class="card noprint">
+<p class="note">بإرسال المقياس تُحفظ إجاباتكم في سجل المدرب، لمتابعة أثر اللقاء. ولا تُنشر.</p>
+<p id="msg" class="err" role="alert"></p>
+<button class="btn" id="send" type="submit">أرسل واعرض النتيجة</button>
+</div>
+</form>
+
+<section id="result">
+<div class="card">
+<h2>نتيجة منظمتك</h2>
+<p id="saved" class="note"></p>
+<div id="bars"></div>
+<p style="margin-top:14px"><span class="pill lo">1–2</span> يحتاج تطويرًا عاجلًا &nbsp; <span class="pill mid">3</span> يوضع في خطة تطوير متوسطة المدى &nbsp; <span class="pill hi">4–5</span> نركز فيه على التوسع والابتكار</p>
+</div>
+<div class="card" id="summary"></div>
+<div class="noprint" style="display:flex;gap:12px;flex-wrap:wrap">
+<button class="btn" type="button" onclick="window.print()">اطبع أو احفظ PDF</button>
+<button class="btn ghost" type="button" onclick="location.reload()">مقياس جديد</button>
+</div>
+</section>
+</main>
+<footer>الاستدامة المالية في المنظمات غير الربحية 2026 · أ. عمرو العمري</footer>
+
+<script>
+// ضع هنا رابط تطبيق Google Apps Script بعد نشره (انظر اقرأني.md)
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbySibhBdmnEwvUE1TETHTfwOR_T-yrnlpScA0f34SOMvf-lrMq3GG2yMahIz4uPsiUlEQ/exec";
+
+const ITEMS = [
+ {g:"pl",tag:"المقوّم 1 · التوجه الاستراتيجي",q:"هل في خطتنا الاستراتيجية مؤشر واحد على الأقل للاستدامة المالية، يُتابع دوريًا؟",
+  l:["لا ذكر للاستدامة المالية في الخطة.","هدف عام لا يُقاس.","هدف مقبول بمؤشر، بلا خطة تنفيذية.","أهداف ومؤشرات وخطة تنفيذية.","تُتابع وتُراجع وتُحسَّن دوريًا، ويتابعها المجلس."]},
+ {g:"pl",tag:"المقوّم 2 · رأس المال البشري والمعرفي",q:"هل لدينا شخص واحد على الأقل يعرف كيف تُكتب مقترحات المنح ويُبنى التواصل مع الداعمين، وتلقى تدريبًا على ذلك؟",
+  l:["لا أحد.","موظف يقوم بذلك ضمن عمل آخر، كالمحاسب.","مختص يقوم بذلك باجتهاده، بلا وصف وظيفي أو تدريب.","مختص بوصف وظيفي، وتلقى تدريبًا.","وحدة أو فريق مدرَّب، وتُقيَّم كفاءاته وتُطوَّر."]},
+ {g:"pl",tag:"المقوّم 3 · الاتصال المؤسسي والسمعة",q:"هل يصل داعمينا تقرير منتظم يبين ما تحقق بأموالهم، لا ما صُرف فقط؟",
+  l:["لا نتواصل إلا عند طلب التبرع.","تواصل غير منتظم.","تقرير سنوي عام، أغلبه أرقام صرف.","تقارير منتظمة تبين النتائج.","تقارير منتظمة بالنتائج، ونقيس رضا الداعمين ونحسّن."]},
+ {g:"pl",tag:"المقوّم 4 · التحول الرقمي والبيانات",q:"هل نعرف اليوم، دون بحث طويل، كم داعمًا تبرع لنا أكثر من مرة في العام الماضي؟",
+  l:["لا توجد بيانات منظمة للداعمين.","بيانات في ملفات متفرقة.","نظام لبعض الأعمال، ونحتاج وقتًا للاستخراج.","نظام متكامل يعطينا الرقم فورًا.","نظام متكامل نستعمله في القرار، ونطوّره عند الحاجة."]},
+ {g:"en",tag:"الممكن 1 · الإدارة السليمة",q:"هل نعرف كم يكلفنا برنامجنا الرئيس تكلفة كاملة، بما فيها نصيبه من المصروفات الإدارية؟",
+  l:["لا نعرف حتى التكلفة المباشرة.","نعرف التكلفة المباشرة فقط.","تقدير تقريبي غير موثق.","تكلفة كاملة محسوبة وموثقة.","نستعملها في التسعير وطلبات المنح، ونحدّثها سنويًا."]},
+ {g:"en",tag:"الممكن 2 · العلاقات والشراكات",q:"هل لدينا برنامج تبرع دوري، وشخص يتابع الداعمين بعد تبرعهم؟",
+  l:["لا هذا ولا ذاك.","ممارسات متفرقة غير منهجية.","يوجد أحدهما فقط.","يوجد الاثنان.","الاثنان، ونقيس عودة المتبرعين ورضاهم ونحسّن."]},
+ {g:"en",tag:"الممكن 3 · المنتجات والخدمات",q:"هل لدينا خدمة واحدة على الأقل يدفع مقابلها مستفيد أو جهة، كليًا أو جزئيًا؟",
+  l:["كل خدماتنا مجانية، ولا نفكر في غير ذلك.","فكرة قيد الدراسة.","خدمة واحدة بمقابل، أو بمقابل رمزي.","أكثر من خدمة بمقابل، أو عقد إسناد قائم.","خدمات بمقابل لها أهداف تسويقية، نطورها بمنهجية ونقيس إيرادها."]},
+ {g:"en",tag:"الممكن 4 · الأوقاف",q:"إن كان لدينا وقف: هل لغلته سياسة صرف مكتوبة؟ وإن لم يكن: هل ناقش المجلس فكرة وقف ولو صغير؟",
+  l:["لا وقف، ولم تُناقش الفكرة.","نوقشت الفكرة، أو وقف بإجراءات غير موثقة.","وقف، وبعض سياساته موثقة ومعتمدة.","وقف بسياسة صرف وإدارة مكتوبة ومطبقة.","سياسة مطبقة تُراجع، ونقيس عائد الوقف، والوقف موثق نظاميًا."]},
+ {g:"en",tag:"الممكن 5 · الاستثمار",q:"هل لدينا سياسة استثمار مكتوبة أقرها المجلس، ولو لاستثمار فوائض قليلة؟",
+  l:["لا سياسة، ولا استثمار.","استثمار بإجراءات غير موثقة.","مسودة سياسة، أو بعض الإجراءات موثقة.","سياسة معتمدة ومطبقة.","سياسة مطبقة تُراجع، ونقيس العائد."]}
+];
+
+const box=document.getElementById('items');
+ITEMS.forEach((it,i)=>{
+  if(i===0) box.insertAdjacentHTML('beforeend','<p class="sec">أ. المقومات المؤسسية: هل نحن جديرون بالمال؟</p>');
+  if(i===4) box.insertAdjacentHTML('beforeend','<p class="sec">ب. الممكنات: هل نجلب المال ونحفظه؟</p>');
+  const opts=it.l.map((t,k)=>`<label class="opt"><input type="radio" name="s${i+1}" value="${k+1}" required><span class="n">${k+1}</span><span>${t}</span></label>`).join('');
+  box.insertAdjacentHTML('beforeend',`<fieldset class="card item ${it.g}" style="border-top:0;border-bottom:0;border-left:0"><legend class="tag">${it.tag}</legend><p class="q">${i+1}. ${it.q}</p><div class="opts">${opts}</div><label for="n${i+1}">الشاهد أو الملاحظة</label><textarea id="n${i+1}" name="n${i+1}" rows="2"></textarea></fieldset>`);
+});
+['strength','improve'].forEach(id=>{
+  const s=document.getElementById(id);
+  s.innerHTML='<option value="">اختر بندًا</option>'+ITEMS.map((it,i)=>`<option value="${i+1}">${i+1}. ${it.tag.split('·')[1].trim()}</option>`).join('');
+});
+
+function level(v){return v<=2?['lo','يحتاج تطويرًا عاجلًا']:v<3.5?['mid','خطة متوسطة المدى']:['hi','توسع وابتكار']}
+
+document.getElementById('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target, msg=document.getElementById('msg');
+  msg.textContent='';
+  const missing=[];
+  ['org','city','filler','email','phone','team'].forEach(id=>{if(!f[id].value.trim())missing.push(document.querySelector(`label[for=${id}]`).textContent.replace(' *',''))});
+  ITEMS.forEach((_,i)=>{if(!f[`s${i+1}`].value)missing.push('البند '+(i+1))});
+  if(f.email.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()))missing.push('بريد إلكتروني صحيح');
+  const ph=f.phone.value.replace(/[\s-]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  if(ph&&!/^(05\d{8}|(\+|00)?9665\d{8})$/.test(ph))missing.push('رقم جوال صحيح (05xxxxxxxx)');
+  if(!f.consent.checked)missing.push('الموافقة على التواصل');
+  if(missing.length){msg.textContent='أكمل: '+missing.join('، ');return;}
+  const data={time:new Date().toISOString()};
+  new FormData(f).forEach((v,k)=>data[k]=v);
+  data.phone=ph;
+  const scores=ITEMS.map((_,i)=>+data[`s${i+1}`]);
+  const avg=a=>Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10;
+  data.avg_pillars=avg(scores.slice(0,4)); data.avg_enablers=avg(scores.slice(4)); data.avg_total=avg(scores);
+  const btn=document.getElementById('send'); btn.disabled=true; btn.textContent='جارٍ الإرسال…';
+  let saved='';
+  if(ENDPOINT){
+    try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});saved='أُرسلت إجاباتكم إلى سجل المدرب.';}
+    catch(err){saved='تعذر الإرسال. اطبعوا النتيجة أو احفظوها PDF وأرسلوها للمدرب.';}
+  } else saved='لم يُضبط رابط الحفظ بعد، فلم تُرسل الإجابات. اطبعوا النتيجة أو احفظوها PDF.';
+  document.getElementById('saved').textContent=saved;
+  document.getElementById('bars').innerHTML=ITEMS.map((it,i)=>`<div class="bar ${it.g}"><span class="l">${i+1}. ${it.tag.split('·')[1].trim()}</span><span class="t"><i style="width:${scores[i]*20}%"></i></span><span class="v">${scores[i]}</span></div>`).join('');
+  const [c1,t1]=level(data.avg_pillars),[c2,t2]=level(data.avg_enablers);
+  const name=n=>n?ITEMS[n-1].tag.split('·')[1].trim():'لم تُحدد';
+  document.getElementById('summary').innerHTML=`<h2>الخلاصة</h2>
+  <p><b>المقومات المؤسسية:</b> ${data.avg_pillars} من 5 <span class="pill ${c1}">${t1}</span></p>
+  <p><b>الممكنات:</b> ${data.avg_enablers} من 5 <span class="pill ${c2}">${t2}</span></p>
+  <p><b>نقطة القوة:</b> ${name(data.strength)}<br><b>فرصة التحسين:</b> ${name(data.improve)}</p>
+  ${data.steps?`<p><b>الخطوات خلال 30 يومًا:</b><br>${data.steps.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])).replace(/\n/g,'<br>')}</p>`:''}
+  <p class="note">ابدؤوا بأقوى ما لديكم ليحرّك غيره، وأعيدوا القياس بعد ستة أشهر.</p>`;
+  f.style.display='none'; document.getElementById('result').style.display='block'; window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>
