@@ -6,14 +6,22 @@
 <title>مقياس الاستدامة المالية للمنظمات غير الربحية</title>
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{--ink:#17252E;--blue:#2B5D78;--orange:#B8461E;--green:#2F7D5B;--soft:#46535B;--mute:#6B767D;--paper:#FBFAF7;--paper2:#EEF2F1;--line:#D9E0E3}
+:root{--ink:#22302F;--blue:#0F7C84;--teal:#23BCC4;--teal2:#D7F1F3;--orange:#5A7070;--grey:#6A7F7F;--grey2:#E1E7E7;--green:#2F7D5B;--warn:#B8461E;--soft:#46535B;--mute:#647474;--paper:#F7FAFA;--paper2:#EAF4F5;--line:#D5DFDF}
 *{box-sizing:border-box}
 body{margin:0;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;font-size:16px}
-header{background:var(--blue);color:#fff;padding:40px 20px 32px}
+header{position:relative;overflow:hidden;background:#fff;color:var(--ink);padding:34px 20px 30px;border-bottom:4px solid var(--teal)}
+header .wrap{position:relative;z-index:1}
+.leaf{position:absolute;border-radius:0 100% 0 100%;z-index:0}
+.l1{width:150px;height:200px;background:var(--teal);left:-30px;top:-40px;opacity:.9}
+.l2{width:90px;height:120px;background:var(--teal2);left:130px;top:-20px}
+.l3{width:70px;height:95px;background:var(--grey);left:20px;top:150px;opacity:.75}
+.l4{width:120px;height:160px;background:var(--grey2);left:105px;top:110px}
+.trial{background:#FFF4D6;color:#7A5600;border:1px solid #F0D58A;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:18px}
 .wrap{max-width:880px;margin:0 auto;padding:0 20px}
 header h1{margin:0 0 6px;font-size:30px;line-height:1.35}
-header p{margin:0;color:#DCE8EE}
-header .logos{display:block;width:100%;max-width:520px;height:auto;margin-top:22px;opacity:.95}
+header p{margin:0;color:var(--mute)}
+header h1{color:var(--blue)}
+header .logo{display:block;width:230px;height:auto;margin:0 0 18px}
 .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-weight:400;line-height:1.7}.consent input{margin-top:6px;width:18px;height:18px;flex:none}
 main{padding:28px 0 60px}
 .card{background:#fff;border-radius:14px;padding:22px 24px;margin-bottom:18px;box-shadow:0 1px 2px rgba(23,37,46,.06)}
@@ -27,12 +35,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .scale-key{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
 .scale-key div{background:var(--paper2);border-radius:10px;padding:8px;text-align:center;font-size:14px}
 .scale-key b{display:block;font-size:18px;color:var(--blue)}
-.sec{font-size:14px;font-weight:700;color:var(--orange);margin:28px 0 8px}
-.item{border-right:6px solid var(--blue)}
-.item.en{border-right-color:var(--orange)}
+.sec{font-size:15px;font-weight:700;color:var(--blue);margin:28px 0 8px}
+.item{border-right:6px solid var(--grey)}
+.item.en{border-right-color:var(--teal)}
 .item .q{font-size:17px;font-weight:600;margin:0 0 12px}
-.item .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);background:var(--paper2);border-radius:999px;padding:2px 12px;margin-bottom:8px}
-.item.en .tag{color:var(--orange)}
+.item .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--orange);background:var(--grey2);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.item.en .tag{color:var(--blue);background:var(--paper2)}
 .opts{display:grid;gap:8px}
 .opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
 .opt:hover{border-color:var(--blue)}
@@ -44,30 +52,31 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .btn:disabled{opacity:.6;cursor:default}
 .btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
 .note{font-size:14px;color:var(--mute)}
-.err{color:var(--orange);font-weight:600}
+.err{color:var(--warn);font-weight:600}
 #result{display:none}
 .bar{display:flex;align-items:center;gap:10px;margin:8px 0}
 .bar .l{width:230px;flex:none;font-size:14px}
 .bar .t{flex:1;height:14px;background:var(--paper2);border-radius:7px;overflow:hidden}
-.bar .t i{display:block;height:100%;background:var(--blue)}
-.bar.en .t i{background:var(--orange)}
+.bar .t i{display:block;height:100%;background:var(--grey)}
+.bar.en .t i{background:var(--teal)}
 .bar .v{width:30px;font-weight:700;text-align:center}
 .pill{display:inline-block;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
-.lo{background:#FBE9E2;color:var(--orange)}.mid{background:#FFF4D6;color:#8A6200}.hi{background:#E3F2EA;color:var(--green)}
+.lo{background:#FBE9E2;color:var(--warn)}.mid{background:#FFF4D6;color:#8A6200}.hi{background:#E3F2EA;color:var(--green)}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:20px}
-@media(max-width:640px){.grid2{grid-template-columns:1fr}.scale-key{grid-template-columns:repeat(5,1fr);font-size:12px}.bar .l{width:120px}header h1{font-size:24px}}
+@media(max-width:640px){.leaf{opacity:.35}header .logo{width:180px}.grid2{grid-template-columns:1fr}.scale-key{grid-template-columns:repeat(5,1fr);font-size:12px}.bar .l{width:120px}header h1{font-size:24px}}
 @media print{header{padding:16px}.btn,.noprint{display:none!important}.card{box-shadow:none;border:1px solid var(--line)}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<header><span class="leaf l1"></span><span class="leaf l2"></span><span class="leaf l3"></span><span class="leaf l4"></span><div class="wrap">
+<img class="logo" src="logo.png" alt="شركة استدامة أثر للتنمية والاستثمار">
 <h1>مقياس الاستدامة المالية<br>للمنظمات غير الربحية</h1>
 <p>تسعة بنود: أربعة للمقومات المؤسسية، وخمسة للممكنات. يعبئه فريق من منظمتك في 30 إلى 45 دقيقة.</p>
-<img class="logos" src="logos.png" alt="شعارات المركز الوطني للتعليم الإلكتروني، والمؤسسة العامة للتدريب التقني والمهني، وشركة استدامة أثر للتنمية والاستثمار">
 </div></header>
 
 <main class="wrap">
 <form id="f" novalidate>
+<div class="trial"><b>نسخة تجريبية:</b> هذه الصفحة قيد التجربة، وقد تتغير صياغة البنود أو مستوياتها قبل اعتمادها.</div>
 
 <div class="card">
 <h2>قبل أن تبدأ</h2>
@@ -90,7 +99,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:20px}
 <div><label for="phone">رقم الجوال *</label><input type="tel" id="phone" name="phone" dir="ltr" inputmode="numeric" placeholder="05xxxxxxxx" required></div>
 <div style="grid-column:1/-1"><label for="team">أدوار أعضاء الفريق *</label><input type="text" id="team" name="team" placeholder="مثل: مدير تنفيذي، عضو مجلس، أخصائي تنمية موارد" required></div>
 </div>
-<label class="consent"><input type="checkbox" id="consent" name="consent" value="نعم"> أوافق على أن يتواصل معي مقدم اللقاء وشركة استدامة أثر بخصوص نتائج المقياس وما يتصل به من برامج. *</label>
+<label class="consent"><input type="checkbox" id="consent" name="consent" value="نعم"> أوافق على استقبال الرسائل من شركة استدامة أثر. (اختياري)</label>
 </div>
 
 <div id="items"></div>
@@ -177,7 +186,6 @@ document.getElementById('f').addEventListener('submit',async e=>{
   if(f.email.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()))missing.push('بريد إلكتروني صحيح');
   const ph=f.phone.value.replace(/[\s-]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
   if(ph&&!/^(05\d{8}|(\+|00)?9665\d{8})$/.test(ph))missing.push('رقم جوال صحيح (05xxxxxxxx)');
-  if(!f.consent.checked)missing.push('الموافقة على التواصل');
   if(missing.length){msg.textContent='أكمل: '+missing.join('، ');return;}
   const data={time:new Date().toISOString()};
   new FormData(f).forEach((v,k)=>data[k]=v);
