@@ -62,7 +62,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .bar .v{width:30px;font-weight:700;text-align:center}
 .pill{display:inline-block;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px}
 .lo{background:#FBE9E2;color:var(--warn)}.mid{background:#FFF4D6;color:#8A6200}.hi{background:#E3F2EA;color:var(--green)}
-footer{text-align:center;color:var(--mute);font-size:13px;padding:20px}
+footer{text-align:center;color:#E3F4F5;background:#0A5960;font-size:14px;padding:22px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;align-items:center}
+footer b{color:#fff}
+footer a{color:#BDEFF2;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.fi::before{content:"·";margin-inline-end:18px;color:#6FC9CF}
 @media(max-width:640px){header .logo{width:160px;margin-bottom:24px}header{padding:32px 16px 48px}.grid2{grid-template-columns:1fr}.scale-key{grid-template-columns:repeat(5,1fr);font-size:12px}.bar .l{width:120px}header h1{font-size:27px}}
 @media print{header{padding:16px}.btn,.noprint{display:none!important}.card{box-shadow:none;border:1px solid var(--line)}}
 </style>
@@ -138,7 +142,10 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:20px}
 </div>
 </section>
 </main>
-<footer>الاستدامة المالية في المنظمات غير الربحية 2026 · أ. عمرو العمري</footer>
+<footer><b>شركة استدامة أثر للتنمية والاستثمار</b>
+<span class="fi"><a href="tel:+966551209899" dir="ltr">0551209899</a></span>
+<span class="fi"><a href="mailto:info@esathr.com" dir="ltr">info@esathr.com</a></span>
+<span class="fi"><a href="https://esathr.com" dir="ltr" target="_blank" rel="noopener">esathr.com</a></span></footer>
 
 <script>
 // ضع هنا رابط تطبيق Google Apps Script بعد نشره (انظر اقرأني.md)
